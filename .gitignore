@@ -1,0 +1,10 @@
+# 本地配置与密钥
+.env
+.env.*
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
