@@ -1,0 +1,23 @@
+# 可复用工作流：Shizuku 系列插件的 typecheck + 测试。
+# 各插件仓库的 .github/workflows/ci.yml 调用它（PR 与推送到 main 时）。
+name: npm-ci
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test

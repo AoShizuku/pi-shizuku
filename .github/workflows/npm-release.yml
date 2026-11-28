@@ -1,0 +1,55 @@
+# 可复用工作流：Shizuku 系列插件的 npm 发布（可信发布，不用 token）。
+# 各插件仓库的 .github/workflows/release.yml 在推送 v* tag 时调用它；
+# npm 上绑定的是调用方的 release.yml，不是本文件。
+name: npm-release
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - name: tag 必须等于 v + package.json 的版本
+        run: |
+          want="v$(node -p "require('./package.json').version")"
+          if [ "$GITHUB_REF_NAME" != "$want" ]; then
+            echo "::error::tag $GITHUB_REF_NAME 与 package.json 的版本 $want 不一致"
+            exit 1
+          fi
+
+      - name: tag 指向的提交必须已在 main 上
+        run: |
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::$GITHUB_REF_NAME 指向的提交不在 main 上"
+            exit 1
+          fi
+
+      - name: 可信发布要求 npm >= 11.5.1
+        run: |
+          v="$(npm --version)"
+          node -e '
+            const [a, b, c] = process.argv[1].split(".").map(Number);
+            process.exit(a > 11 || (a === 11 && (b > 5 || (b === 5 && c >= 1))) ? 0 : 1);
+          ' "$v" || npm install -g npm@latest
+          npm --version
+
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm publish
