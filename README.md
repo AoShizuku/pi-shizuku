@@ -30,7 +30,7 @@ pi install npm:@aoshizuku/pi-hud               # 从 npm 安装
 pi install git:github.com/AoShizuku/pi-hud     # 或从 GitHub 安装
 ```
 
-插件按 pi 1.5.x 开发，在 1.5.2、1.6.0 和 1.7.0 上测试通过。
+插件按 pi 1.5.x 开发，在 1.5.2、1.6.0、1.7.0 和 1.8.0 上测试通过。pi 1.8.0 在 Windows 上要用 `pi-background-shell` 0.1.2 及以上。
 
 ## 设计语言
 
