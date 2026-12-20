@@ -233,10 +233,7 @@ pi 不限制编辑器位置组件的高度，所以列表要自己限高，否�
 
 | 位置 | 现状 | 应该是 |
 |---|---|---|
-| `pi-subagent` transcript 卡片 | 失败 `✗`、完成 `✓`、停止 `■`、超轮次 `↻`；排队用 muted 色的 `●` | §3：失败 `×`，停止 `●`（warning 色已对齐），排队 `◌` |
-| `pi-subagent` 详情浮层的活动行、`pi-hud` 工具统计 | 失败 `✗` | `×` |
-| `pi-ask-user` | 提示行的按键名大写（`Enter`、`Esc`） | 小写；配中文文案时是否保留大写待定 |
-| `pi-hud` 工具统计 | 被中断的工具调用算作失败 | 不计入失败（判断方法见 `pi-bettertui/DESIGN.md` §9.3） |
-| `pi-hud` agent 列表 | 被停止（`aborted`）用 error 色 `■` | §3：warning 色 `●` |
+| `pi-subagent` transcript 卡片与详情浮层标题 | 完成 `✓`、停止 `■`、超轮次 `↻` | §3：停止 `●`（warning 色已对齐，待对照） |
+| `pi-hud` agent 列表 | 被停止（`aborted`）用 warning 色 `■` | §3：warning 色 `●`（待对照） |
 
 改掉一项，就从这张表里删掉一项。
