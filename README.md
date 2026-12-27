@@ -30,7 +30,7 @@ pi install npm:@aoshizuku/pi-hud               # 从 npm 安装
 pi install git:github.com/AoShizuku/pi-hud     # 或从 GitHub 安装
 ```
 
-插件要求 pi 1.9.0 及以上，已在 1.9.1 和 1.10.0 上测试通过。
+插件要求 pi 1.9.0 及以上，已在 1.9.1、1.10.0、1.11.0 和 1.12.0 上测试通过。pi 1.11.0 及以上需使用 `pi-bettertui` 0.2.0 及以上。
 
 ## 设计语言
 
